@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dora Birthday</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#fff0f5;
+  font-family:Arial;
+  overflow:hidden;
+}
+
+.scene{
+  position:absolute;
+  text-align:center;
+}
+
+#row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+}
+
+#dora{
+  width:180px;
+  border-radius:15px;
+  animation:float 2s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+}
+
+#cakeText{
+  margin-top:25px;
+  font-size:36px;
+  font-weight:bold;
+  color:#ff1493;
+  opacity:0;
+  transition:1s;
+}
+
+#cakeText.show{
+  opacity:1;
+}
+
+video{
+  width:320px;
+  border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="scene">
+  <div id="row">
+    <h1>Heyy Dora 💖</h1>
+    <img id="dora" src="dora.jpg">
+  </div>
+  <div id="cakeText">Intha Cake 🎂</div>
+</div>
+
+<!-- CAKE -->
+<div id="cakeScene" class="scene" style="display:none">
+  <video id="cakeVideo" muted playsinline autoplay>
+    <source src="cake.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- BDAY -->
+<div id="bdayScene" class="scene" style="display:none">
+  <video id="bdayVideo" muted playsinline autoplay>
+    <source src="birthday.mp4" type="video/mp4">
+  </video>
+</div>
+
+<script>
+const intro = document.getElementById("intro");
+const cakeText = document.getElementById("cakeText");
+
+const cakeScene = document.getElementById("cakeScene");
+const cakeVideo = document.getElementById("cakeVideo");
+
+const bdayScene = document.getElementById("bdayScene");
+const bdayVideo = document.getElementById("bdayVideo");
+
+/* 2s → text */
+setTimeout(()=>{
+  cakeText.classList.add("show");
+},2000);
+
+/* 4s → cake */
+setTimeout(()=>{
+  intro.style.display="none";
+  cakeScene.style.display="block";
+  cakeVideo.currentTime = 0;
+  cakeVideo.play();
+},4000);
+
+/* cake end → birthday */
+cakeVideo.onended = ()=>{
+  cakeScene.style.display="none";
+  bdayScene.style.display="block";
+
+  bdayVideo.currentTime = 0;
+  bdayVideo.play();
+
+  // unmute after playing
+  setTimeout(()=>{
+    bdayVideo.muted = false;
+    bdayVideo.volume = 1;
+  },500);
+};
+</script>
+
+</body>
+</html>
